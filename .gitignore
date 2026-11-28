@@ -1,0 +1,5 @@
+.venv/
+.env
+config.txt
+__pycache__/
+verification/validation_table.csv
