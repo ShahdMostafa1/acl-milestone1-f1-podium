@@ -31,4 +31,28 @@ def classify_intent(question: str) -> str:
         return "circuit_location"
     if re.search(r"\bhow many races did\b.*\bwin\b", text):
         return "constructor_season_wins"
+
+    if re.search(r"\b(?:how many|number of|count of) (?:pole positions?|poles)\b", text):
+        return "driver_poles"
+
+    if re.search(r"\b(?:fastest|quickest) pit[- ]stops?\b", text):
+        return "race_fastest_pit_stop"
+
+    if re.search(r"\b(?:how many|number of) (?:different |unique )?drivers\b", text):
+        if "grand prix" not in text:
+            return "season_driver_count"
+
+    if re.search(r"\bhow many times did\b.*\bwin\b.*\bat\b", text):
+        return "driver_circuit_wins"
+
+    if re.search(r"\bfinished ahead (?:more often|more times)\b", text):
+        return "teammate_head_to_head"
+
+    if re.search(
+        r"\b(?:weather|forecast|recipe|premier league|champions league)\b"
+        r"|\bcapital city\b"
+        r"|\b(?:what is|what's) the capital of\b",
+        text,
+    ):
+        return "out_of_scope"
     return "clarify"

@@ -163,3 +163,54 @@ def extract_constructor(question: str) -> dict:
         "constructor_id": int(team["constructorId"]),
         "constructor_name": team["name"],
     }
+
+def extract_year_range(question: str) -> dict[str, int]:
+    """Return the start and end of an explicitly stated season range."""
+    year = r"((?:19|20)\d{2})"
+    patterns = (
+        rf"\bbetween\s+{year}\s+and\s+{year}\b",
+        rf"\bfrom\s+{year}\s+to\s+{year}\b",
+        rf"\b{year}\s*[-–—]\s*{year}\b",
+    )
+
+    for pattern in patterns:
+        match = re.search(pattern, question, flags=re.IGNORECASE)
+        if match:
+            start, end = map(int, match.groups())
+            if start <= end:
+                return {"year_start": start, "year_end": end}
+            return {}
+
+    return {}
+def extract_driver_pair(question: str) -> dict:
+    """Resolve two drivers in a comparison question."""
+    parts = re.split(
+        r"\s+(?:or|and|versus|vs\.?)\s+",
+        question.strip(),
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )
+    if len(parts) != 2:
+        return {}
+
+    first_text, second_text = parts
+    second_text = re.split(
+        r"\s+(?:at|for|with)\s+", second_text, maxsplit=1, flags=re.IGNORECASE
+    )[0]
+
+    first = extract_driver(first_text)
+    second = extract_driver(second_text)
+
+    for driver in (first, second):
+        if "driver_candidates" in driver:
+            return {"driver_candidates": driver["driver_candidates"]}
+
+    if not first or not second or first["driver_id"] == second["driver_id"]:
+        return {}
+
+    return {
+        "driver_1_id": first["driver_id"],
+        "driver_1_name": first["driver_name"],
+        "driver_2_id": second["driver_id"],
+        "driver_2_name": second["driver_name"],
+    }

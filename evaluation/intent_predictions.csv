@@ -1,0 +1,61 @@
+question,expected_intent,rule_based,embedding
+Who scored the most race points in 2017?,season_points_leader,season_points_leader,season_points_leader
+Which driver topped the race-points tally in 2020?,season_points_leader,clarify,season_points_leader
+Who was the race points leader in 2016?,season_points_leader,season_points_leader,season_points_leader
+Which driver recorded the highest points total from races in 2015?,season_points_leader,season_points_leader,season_points_leader
+Who accumulated more race points than any other driver in 2023?,season_points_leader,clarify,season_points_leader
+How many podiums did Valtteri Bottas get in 2019?,driver_season_podiums,driver_season_podiums,clarify
+Give me Daniel Ricciardo's podium count for 2016.,driver_season_podiums,clarify,driver_season_podiums
+How often did Kimi Räikkönen end up in the top three in 2018?,driver_season_podiums,race_podium,clarify
+What was Lando Norris's total number of podium finishes in 2021?,driver_season_podiums,clarify,clarify
+How many podium finishes did Sergio Pérez record during 2020?,driver_season_podiums,driver_season_podiums,clarify
+How many races did Mercedes win in 2016?,constructor_season_wins,constructor_season_wins,constructor_season_wins
+What was McLaren's race win tally in 2021?,constructor_season_wins,clarify,constructor_season_wins
+Count the Grand Prix victories for Renault in 2006.,constructor_season_wins,clarify,constructor_season_wins
+How many races did Williams win during 1996?,constructor_season_wins,constructor_season_wins,clarify
+Give me the number of races won by Brawn in 2009.,constructor_season_wins,clarify,clarify
+"Who finished ahead more often, Lewis Hamilton or Nico Rosberg at Mercedes?",teammate_head_to_head,teammate_head_to_head,driver_circuit_wins
+"Between Fernando Alonso and Felipe Massa at Ferrari, who beat the other more often?",teammate_head_to_head,clarify,clarify
+Compare the shared race finishes of Mark Webber and Sebastian Vettel at Red Bull.,teammate_head_to_head,clarify,teammate_head_to_head
+"Who finished ahead more times, Jenson Button or Rubens Barrichello at Brawn?",teammate_head_to_head,teammate_head_to_head,teammate_head_to_head
+"At McLaren, did Lewis Hamilton or Jenson Button finish in front of his teammate more often?",teammate_head_to_head,clarify,clarify
+Who finished on the podium at the 2022 Canadian Grand Prix?,race_podium,race_podium,race_podium
+"Give me the first, second, and third finishers at the 2023 Singapore Grand Prix.",race_podium,clarify,race_podium
+Which three drivers stood on the podium at the 2021 Hungarian Grand Prix?,race_podium,clarify,race_podium
+Who were the top three at the 2019 German Grand Prix?,race_podium,race_podium,race_podium
+List the podium finishers for the 2024 Australian Grand Prix.,race_podium,clarify,race_podium
+Where is the Hungaroring?,circuit_location,circuit_location,clarify
+Which city hosts the Interlagos circuit?,circuit_location,clarify,circuit_location
+Give me the location of the Circuit de Spa-Francorchamps.,circuit_location,circuit_location,circuit_location
+Where is the Marina Bay Street Circuit?,circuit_location,circuit_location,clarify
+In what city and country is the Circuit Gilles Villeneuve?,circuit_location,clarify,clarify
+How many poles did Lewis Hamilton take in 2018?,driver_poles,driver_poles,driver_circuit_wins
+What was Valtteri Bottas's pole position tally for 2019?,driver_poles,clarify,driver_poles
+Give me the number of pole positions Sergio Pérez earned in 2023.,driver_poles,driver_poles,driver_poles
+How often did Nico Rosberg qualify on pole in 2016?,driver_poles,clarify,clarify
+Count Carlos Sainz's pole positions during the 2022 season.,driver_poles,clarify,driver_poles
+Who recorded the fastest pit stop at the 2023 Bahrain Grand Prix?,race_fastest_pit_stop,race_fastest_pit_stop,race_fastest_pit_stop
+Which driver had the shortest stop in the pits at the 2021 United States Grand Prix?,race_fastest_pit_stop,clarify,race_fastest_pit_stop
+Find the quickest pit-stop time at the 2024 Chinese Grand Prix.,race_fastest_pit_stop,race_fastest_pit_stop,race_fastest_pit_stop
+"At the 2022 Mexican Grand Prix, whose pit stop took the least time?",race_fastest_pit_stop,clarify,race_fastest_pit_stop
+Tell me the fastest pit stop at the 2019 Belgian Grand Prix.,race_fastest_pit_stop,race_fastest_pit_stop,race_fastest_pit_stop
+How many drivers took part in the 2016 season?,season_driver_count,season_driver_count,season_driver_count
+"What was the number of unique race entrants in 2010, counting each driver once?",season_driver_count,clarify,season_driver_count
+How many different drivers raced in 2024?,season_driver_count,season_driver_count,clarify
+Give me the total number of distinct drivers who entered races in 2009.,season_driver_count,clarify,season_driver_count
+How large was the pool of drivers who competed across the 2017 season?,season_driver_count,clarify,season_driver_count
+How many times did Michael Schumacher win at Monza between 1996 and 2006?,driver_circuit_wins,driver_circuit_wins,constructor_season_wins
+Count Ayrton Senna's victories at Monaco from 1988 to 1993.,driver_circuit_wins,clarify,clarify
+How many times did Lewis Hamilton win at Hungaroring from 2007 to 2013?,driver_circuit_wins,driver_circuit_wins,driver_circuit_wins
+What was Sebastian Vettel's win tally at Suzuka between 2009 and 2013?,driver_circuit_wins,clarify,clarify
+How often did Fernando Alonso win at Bahrain over 2005-2010?,driver_circuit_wins,clarify,driver_season_podiums
+Predict Carlos Sainz at the 2024 Australian Grand Prix.,podium_prediction,podium_prediction,podium_prediction
+Could Lando Norris finish in the top three at the 2024 Singapore Grand Prix?,podium_prediction,race_podium,podium_prediction
+Estimate the chance of a podium for Lewis Hamilton at the 2024 British Grand Prix.,podium_prediction,clarify,podium_prediction
+Will Sergio Pérez finish on the podium at the 2023 Azerbaijan Grand Prix?,podium_prediction,podium_prediction,podium_prediction
+Give me a podium forecast for George Russell at the 2024 Austrian Grand Prix.,podium_prediction,out_of_scope,out_of_scope
+Will it rain tomorrow in Alexandria?,out_of_scope,clarify,clarify
+Who won the Champions League final in 2024?,out_of_scope,out_of_scope,out_of_scope
+Can you give me a recipe for lentil soup?,out_of_scope,out_of_scope,out_of_scope
+What is the capital of Norway?,out_of_scope,out_of_scope,out_of_scope
+How do I calculate the area of a triangle?,out_of_scope,clarify,clarify
