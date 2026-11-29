@@ -9,8 +9,9 @@ from .entities import (
 )
 from .intent import classify_intent
 
-def preprocess_question(question: str) -> dict:
-    intent = classify_intent(question)
+def preprocess_question(question: str, *, intent: str | None = None) -> dict:
+    if intent is None:
+        intent = classify_intent(question)
     result = {"intent": intent, "entities": {}}
     if intent == "out_of_scope":
         return {
